@@ -4,7 +4,7 @@
 
 帮助 Codex 审查和整理软件项目的开源条件，完成文档治理、发布验收，以及明确授权的 GitHub 私有仓库上传。
 
-[使用示例](#使用示例) · [安装](#安装) · [文档工程](references/documentation-engineering.md) · [隐私扫描](references/privacy-scan.md) · [反馈](https://github.com/Leestars21/open-source-readiness/issues)
+[项目主页](https://github.com/Leestars21/open-source-readiness) · [使用示例](#使用示例) · [安装](#安装) · [文档工程](references/documentation-engineering.md) · [隐私扫描](references/privacy-scan.md) · [反馈](https://github.com/Leestars21/open-source-readiness/issues)
 
 ## 选择需要的工作
 

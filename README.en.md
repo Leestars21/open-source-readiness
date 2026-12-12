@@ -4,7 +4,7 @@
 
 Help Codex assess and prepare software repositories for open source, improve documentation, check release readiness, and upload to a private GitHub repository when explicitly authorized.
 
-[Examples](#examples) · [Installation](#installation) · [Documentation engineering](references/documentation-engineering.md) · [Privacy scanning](references/privacy-scan.md) · [Feedback](https://github.com/Leestars21/open-source-readiness/issues)
+[Repository](https://github.com/Leestars21/open-source-readiness) · [Examples](#examples) · [Installation](#installation) · [Documentation engineering](references/documentation-engineering.md) · [Privacy scanning](references/privacy-scan.md) · [Feedback](https://github.com/Leestars21/open-source-readiness/issues)
 
 ## Choose the work you need
 
