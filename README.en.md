@@ -1,95 +1,110 @@
 # Open Source Readiness
 
-[中文](README.md) | English
+[中文](README.md) · English
 
-Project: [Leestars21/open-source-readiness](https://github.com/Leestars21/open-source-readiness)
+Help Codex assess and prepare software repositories for open source, improve documentation, check release readiness, and upload to a private GitHub repository when explicitly authorized.
 
-A Codex skill for software open-source readiness and release review. Use it for a first public release, a private repository preparing to become public, a release review of an existing open-source project, or a maturity assessment on GitHub, GitLab, or another hosting platform. It works across operating systems, languages, technology stacks, and project sizes.
+[Examples](#examples) · [Installation](#installation) · [Documentation engineering](references/documentation-engineering.md) · [Privacy scanning](references/privacy-scan.md) · [Feedback](https://github.com/Leestars21/open-source-readiness/issues)
 
-Licensed under the [MIT License](LICENSE).
+## Choose the work you need
 
-## Capabilities and modes
+| Task | Scope |
+| --- | --- |
+| Audit Only · Mode A | Review files, Git history, privacy, licenses and distribution; provide evidence and priorities |
+| Remediation Plan · Mode B | Propose file-level changes, dependencies and acceptance criteria without editing |
+| Remediation · Mode C | Make authorized changes, update documentation and run appropriate checks |
+| Release Gate · Mode D | Assess a specific commit and assets as passed, failed or insufficiently evidenced |
+| Documentation engineering | Improve the README, documentation structure and maintenance rules within a documentation-only scope |
+| Full preparation | Organize privacy, structure and documentation, then check readiness; prepare a private repository only when uploading is requested |
 
-Reviews cover publication boundaries, privacy and credentials, Git history, LFS/submodules/Release assets, licenses and third-party materials, documentation and installation, tests and CI, community collaboration, and build provenance.
-
-| Mode | Deliverable | Allowed operations |
-| --- | --- | --- |
-| A · Audit Only, default | Complete evidence report, file classification, prioritized recommendations | Read only; no project changes |
-| B · Remediation Plan | File-level plan, dependencies, priorities, and acceptance criteria | Planning only |
-| C · Remediation | Staged changes and verification records | Only the explicitly approved plan |
-| D · Release Gate | Pass, fail, or insufficient-evidence readiness decision | Read only by default; publication authorization is separate |
-
-Findings use P0–P3 priorities and a separate confirmed, suspected, or pending-verification status. A complete report has 12 sections. File classifications are Public As-Is, Public After Modification, Private Only, History Cleanup Required, and Needs Owner Decision.
-
-## Requirements
-
-Use a Codex environment that supports Agent Skills. The basic workflow adds no scripts or dependencies. Reviewing Git requires an existing Git installation or accessible history evidence. Missing hosting-platform access, LFS objects, release packages, or CI records are recorded as coverage gaps.
-
-The skill does not require a particular scanner or use third-party scanning platforms by default. Building, testing, or validating installation requires explicit authorization and a suitable isolated environment.
-
-## Installation and use across projects
-
-### Option 1: Ask Codex to install
-
-Copy this request into Codex:
-
-```text
-Install the skill at the repository root of https://github.com/Leestars21/open-source-readiness
-as open-source-readiness in my user-level skill directory.
-Check for an existing skill first. If one exists, describe it without overwriting it.
-```
-
-### Option 2: Install manually
-
-Download or clone the repository. Copy the entire directory containing `SKILL.md` into the user-level skill directory as `open-source-readiness/`, keeping `agents/` and `references/`. Use the discovery path your Codex environment supports. Environments supporting `~/.codex/skills` can use `~/.codex/skills/open-source-readiness`; on Windows this is `%USERPROFILE%\.codex\skills\open-source-readiness`.
-
-Start a new Codex session and check for `$open-source-readiness`. An existing chat can read this directory's `SKILL.md` directly, then use the requested mode and target project.
-
-### Use from the source directory
-
-You may keep the source directory and create a directory link to it from the user-level skill directory. Both paths then refer to the same files. Moving or deleting the source directory breaks the link. Check for an existing skill before creating a link; do not overwrite it.
+Use it for a first public release, a private repository preparing to become public, or a release review of an existing open-source project. Ordinary feature work, general code review and polishing one document do not automatically trigger full governance.
 
 ## Examples
 
-```text
-Use $open-source-readiness in Mode A for this project before its first public release.
-Review current files, all accessible history, and intended distribution contents.
-Keep the project unchanged and provide the complete report.
-```
+After installation, state the task and its boundaries from the target project.
+
+Documentation only:
 
 ```text
-Use $open-source-readiness in Mode B based on the previous audit.
-Provide a file-level remediation plan with dependencies and acceptance criteria.
-Do not start editing.
+Use $open-source-readiness to improve this project's README and public documentation.
+Read suitable mature open-source repositories, organize user and developer navigation,
+preserve useful internal records, update the project's AGENTS.md, and inspect the rendered README.
+Change only documentation and necessary maintenance configuration.
+Do not change business logic, push, or rewrite history.
+Give a brief response in chat without creating a long governance report.
 ```
+
+Full preparation with a private upload:
 
 ```text
-Use $open-source-readiness in Mode C.
-I approve T-001 and T-002; change only their listed files and run the corresponding approved verification.
+Use $open-source-readiness to prepare this project for a later public release.
+Perform local privacy scanning, review Git history, improve the README and necessary
+documentation, and run appropriate checks. Then upload to my GitHub account,
+explicitly creating a Private repository.
+Do not make it Public, publish a Release, choose a license or rewrite the original history.
+If history contains private material, create a clean repository in a separate directory
+and preserve the original project.
 ```
+
+Read-only assessment:
 
 ```text
-Use $open-source-readiness in Mode D: Release Gate for the specified version.
-Review remediation evidence and release assets, and list outstanding blockers.
+Use $open-source-readiness in Mode A.
+Review current files, all accessible history and intended distribution contents.
+Keep the project unchanged. Provide coverage, major risks, priorities and owner decisions.
 ```
 
-“Assess whether this private repository is ready to become public” selects the default read-only audit. Ordinary feature development, a general code review, or editing release notes alone does not automatically trigger a full readiness review.
+An explicit request to organize the project authorizes implementation within its scope without reapproving routine steps. Assessment requests default to read only; preparing for open source alone does not authorize upload, public visibility or a formal release.
 
-## Validation
+## Installation
 
-Repository validation needs Python 3.11+ and PyYAML 6.0.3. Using the skill itself does not require these development dependencies.
+Use a Codex environment that supports Agent Skills. Install the repository root as a complete skill, keeping `SKILL.md`, `agents/`, `references/` and `scripts/`.
+
+You can ask Codex:
+
+```text
+Install the open-source-readiness skill at the root of
+https://github.com/Leestars21/open-source-readiness into my user-level skill directory.
+Check for an existing installation first; describe and preserve any existing content.
+```
+
+Alternatively, download or clone the repository and copy it into the user-level skill directory supported by your environment. Environments supporting `~/.codex/skills` can use `~/.codex/skills/open-source-readiness/`; on Windows this is `%USERPROFILE%\.codex\skills\open-source-readiness\`. A directory link can also point to the source checkout; check for an existing installation before creating it.
+
+Start a new chat to check for `$open-source-readiness`. An existing chat can explicitly read the installed `SKILL.md`.
+
+## Privacy and authorization
+
+Privacy includes model context. Scan, filter and redact locally before reading content into the model. Output only redacted locations, categories, counts and coverage gaps. Private uploads follow the same privacy standard as future public distribution.
+
+The included [local scanner](references/privacy-scan.md) uses the Python standard library to review the worktree, reachable Git history, commit messages and author-identity review needs. It makes no network requests, does not validate credentials and does not execute the target project. Binaries, screenshots, LFS, submodules, missing history and size-limited content need separate review. Candidates do not establish credential validity; zero matches do not establish readiness.
+
+`.gitignore` cannot remove tracked content or history. Preserve original projects and prepare an allowlisted source and resource tree separately when private material is present. The owner chooses the license; private uploads, public visibility, history rewriting and formal Releases require their own authorization.
+
+## Documentation and maintenance
+
+The README serves a new user. Organize detailed material around users, developers, contributors and AI Agents. The [documentation guide](references/documentation-engineering.md) covers reference-project selection, Diátaxis, real screenshots, concise writing, internal records and rendered-page inspection.
+
+Routine tasks return a brief chat response. A 12-section template remains available for complete audits. Subsequent development updates existing documentation instead of accumulating task summaries and acceptance records.
+
+- [Skill entrypoint and task routing](SKILL.md)
+- [Detailed audit checklist](references/audit-checklist.md)
+- [Complete report template](references/report-template.md)
+- [Final release gate](references/release-gate.md)
+- [Clean staging and private upload](references/private-staging.md)
+- [Repository maintenance rules](AGENTS.md)
+
+## Development and feedback
+
+The skill instructions need no installed dependencies. Local scanning needs Python 3.11+ and Git; documentation validation also needs PyYAML 6.0.3. Run these commands with your environment's Python:
 
 ```text
 python -m pip install PyYAML==6.0.3
 python scripts/validate_skill.py
+python -m unittest discover -s scripts -p "test_*.py"
 ```
 
-The check covers YAML, license metadata, required files, local documentation links, and the 12-section report structure. GitHub Actions runs the same check on pushes and pull requests. Environments with Skill Creator may also use its `scripts/quick_validate.py`.
+GitHub Actions runs the same documentation checks and script tests. They cover metadata, required files, Markdown links and anchors, image references, redacted scanner output and history behavior. Static checks do not replace an actual review of the target project.
 
-Behavioral review should cover mode authorization, positive and negative routing, and current-file cleanup versus history handling. Static validation does not replace evidence from an actual project audit.
+Report routing mistakes, documentation problems or evidence gaps through [Issues](https://github.com/Leestars21/open-source-readiness/issues). Pull requests are welcome. Synchronize both READMEs when task routing or boundaries change, keep references discoverable, and include appropriate validation evidence. Feedback must be redacted.
 
-## Contributing and feedback
-
-Use [Issues](https://github.com/Leestars21/open-source-readiness/issues) to report routing mistakes, evidence gaps, or authorization-boundary issues. Pull requests are welcome. Keep the four modes and authorization boundaries clear, make references discoverable, synchronize Chinese and English user documentation, and run the validation command before submitting changes.
-
-Public feedback must be redacted. Do not upload live credentials, private source code, personal data, full databases, paper attachments, or materials without distribution authorization.
+This skill uses the [MIT License](LICENSE); it does not choose a license for the project under review.

@@ -1,93 +1,107 @@
 # Open Source Readiness
 
-中文 | [English](README.en.md)
+中文 · [English](README.en.md)
 
-项目主页：[Leestars21/open-source-readiness](https://github.com/Leestars21/open-source-readiness)
+帮助 Codex 审查和整理软件项目的开源条件，完成文档治理、发布验收，以及明确授权的 GitHub 私有仓库上传。
 
-用于软件项目开源准备与发布审查的 Codex Skill。适合首次开源、私有仓库准备公开、已有开源项目发布前检查，以及 GitHub、GitLab 等平台的开源成熟度评估。支持不同操作系统、语言、技术栈和项目规模。
+[使用示例](#使用示例) · [安装](#安装) · [文档工程](references/documentation-engineering.md) · [隐私扫描](references/privacy-scan.md) · [反馈](https://github.com/Leestars21/open-source-readiness/issues)
 
-采用 [MIT 许可证](LICENSE)。
+## 选择需要的工作
 
-## 能力与工作模式
+| 任务 | 工作范围 |
+| --- | --- |
+| 只读审查 · Mode A | 检查文件、Git 历史、隐私、许可与分发条件，给出证据和优先建议 |
+| 整改计划 · Mode B | 制定文件级方案、依赖和验收标准，暂不修改 |
+| 整理与整改 · Mode C | 按明确范围修改、同步说明并进行必要验证 |
+| 发布验收 · Mode D | 对确定提交与资产判断通过、未通过或证据不足 |
+| 文档工程专项 | 整理 README、文档结构与维护规则，限定为文档和必要配置 |
+| 完整开源筹备 | 整理隐私、结构与文档，完成验收；明确要求上传时再准备私有仓库 |
 
-审查范围包括公开边界、隐私与凭据、Git 历史、LFS/子模块/Release 资产、许可证和第三方资源、文档与安装体验、测试与 CI、社区协作及构建来源。
-
-| 模式 | 交付 | 操作边界 |
-| --- | --- | --- |
-| A · Audit Only，默认 | 完整证据报告、文件分类、优先整改建议 | 只读，不修改项目 |
-| B · Remediation Plan | 文件级计划、依赖、优先级和验收标准 | 只制定计划 |
-| C · Remediation | 分阶段执行与验证记录 | 仅执行明确批准的计划 |
-| D · Release Gate | 通过／未通过／证据不足的发布条件判断 | 默认只读，验收与发布授权分开 |
-
-报告使用 P0–P3 分级，分别标明已确认、疑似或待核验。完整报告包含 12 个领域；文件分类为 Public As-Is、Public After Modification、Private Only、History Cleanup Required、Needs Owner Decision。
-
-## 使用条件
-
-需要支持 Agent Skills 的 Codex 环境。基本流程无需额外脚本或依赖；Git 审查需要现有 Git 或可访问的历史证据。托管平台信息、LFS 内容、发行包和 CI 记录无法取得时，报告会明确列出覆盖缺口。
-
-本 Skill 不要求安装指定扫描器，也不默认使用第三方扫描平台。实际构建、测试或安装验证需要明确授权与适当的隔离环境。
-
-## 安装与跨项目调用
-
-### 方式一：让 Codex 安装
-
-复制以下提示词给 Codex：
-
-```text
-请从 https://github.com/Leestars21/open-source-readiness 安装仓库根目录中的 Skill，
-名称为 open-source-readiness，安装到我的用户级 Skill 目录。
-先检查同名目录；如果已存在，不要覆盖，先说明现状。
-```
-
-### 方式二：手动安装
-
-下载或克隆该仓库，将包含 `SKILL.md` 的整个目录复制为用户级 Skill 目录中的 `open-source-readiness/`，保留 `agents/` 和 `references/`。用户级发现路径以当前 Codex 环境为准；支持 `~/.codex/skills` 的环境可使用 `~/.codex/skills/open-source-readiness`，Windows 对应 `%USERPROFILE%\.codex\skills\open-source-readiness`。
-
-安装后开启新 Codex 会话，检查是否能找到 `$open-source-readiness`。已经打开的会话可以直接要求读取该目录的 `SKILL.md`，随后指定模式和目标项目。
-
-### 从源码目录使用
-
-也可以保留源码目录，并在用户级 Skill 目录建立指向它的目录链接。修改任一路径会作用于同一份文件；移动或删除源码目录会使链接失效。建立链接前检查同名 Skill，不覆盖已有目录。
+适用于首次开源、私有仓库准备公开，以及已有开源项目的发布准备。普通业务开发、一般代码审查和单篇文档润色不自动触发完整治理。
 
 ## 使用示例
 
-```text
-使用 $open-source-readiness 对当前项目执行 Mode A。
-目标是首次开源，只读审查当前文件、全部可访问历史及计划分发内容，输出完整报告。
-```
+安装后，在目标项目中直接说明要做的工作和边界。
+
+文档专项：
 
 ```text
-使用 $open-source-readiness，基于上一份审查报告执行 Mode B。
-给出文件级整改计划、依赖和验收标准，先不要修改。
+使用 $open-source-readiness 整理当前项目的 README 和公开文档。
+实际阅读适合本项目的成熟开源仓库，重建用户与开发者的文档导航，
+保留有价值的内部资料，更新项目 AGENTS.md，并检查最终渲染效果。
+只修改文档及必要维护配置，不改业务逻辑、不推送、不重写历史。
+完成后在会话中简要反馈，不生成长篇治理报告。
 ```
+
+完整筹备并私有上传：
 
 ```text
-使用 $open-source-readiness 执行 Mode C。
-我批准计划中的 T-001 和 T-002；只修改其中列出的文件并完成对应验证。
+使用 $open-source-readiness 将当前项目整理为可供后续公开的仓库，
+完成本地隐私扫描、Git 历史检查、README 和必要文档整理与验证，
+然后上传到我的 GitHub 账号，明确创建 Private 仓库。
+未经授权不得改 Public、发布 Release、选择许可证或重写原始历史。
+如历史包含私人资料，在独立目录建立干净发布仓库，保留原项目。
 ```
+
+只读审查：
 
 ```text
-使用 $open-source-readiness 对指定版本执行 Mode D：Release Gate。
-核验整改证据和发行资产，列出尚未解决的阻断项。
+使用 $open-source-readiness 执行 Mode A。
+检查当前文件、全部可访问历史和拟分发内容，不修改项目。
+给出覆盖说明、主要风险、优先建议和需要我决定的事项。
 ```
 
-“帮我判断这个私有仓库是否可以公开”会使用默认只读审查。普通功能开发、一般代码审查、仅整理发布说明不会自动触发完整开源审查。
+明确的整理请求会进入实施范围，无需另行批准每个常规步骤。评估请求默认只读；“准备开源”本身不授权上传、公开或正式发布。
 
-## 验证
+## 安装
 
-运行仓库校验需要 Python 3.11+ 和 PyYAML 6.0.3；使用 Skill 本身不需要这些开发依赖。
+需要支持 Agent Skills 的 Codex 环境。将仓库根目录作为一个完整 Skill 安装，保留 `SKILL.md`、`agents/`、`references/` 和 `scripts/`。
+
+可以将以下请求交给 Codex：
+
+```text
+请从 https://github.com/Leestars21/open-source-readiness 安装根目录中的
+open-source-readiness Skill 到我的用户级 Skill 目录。
+先检查同名目录，已有安装时说明现状并保留现有内容。
+```
+
+也可以下载或克隆仓库，复制到当前环境支持的用户级 Skill 目录。支持 `~/.codex/skills` 的环境可使用 `~/.codex/skills/open-source-readiness/`；Windows 对应 `%USERPROFILE%\.codex\skills\open-source-readiness\`。源码目录也可通过目录链接使用，建立链接前检查同名安装。
+
+安装后在新会话检查 `$open-source-readiness` 是否可用。已经打开的会话可明确要求读取安装目录中的 `SKILL.md`。
+
+## 隐私与操作边界
+
+隐私保护包含模型上下文。先用本地脚本扫描、过滤和脱敏，再读取可以进入模型的内容；输出仅含脱敏位置、类型、数量和覆盖缺口。即使上传私有仓库，也按未来公开的标准处理。
+
+附带的 [本地扫描器](references/privacy-scan.md) 使用 Python 标准库，可检查工作树、可达 Git 历史、提交说明和作者身份的审阅需求。它不发送网络请求、不验证凭据，也不执行被审查项目。二进制、截图、LFS、子模块、缺失历史及超限内容需要另外核验；候选命中不代表秘密有效，零命中不证明可以公开。
+
+`.gitignore` 无法清除已跟踪内容和历史。涉及私人资料时优先保留原项目，在独立目录整理允许分发的源码和资源。许可证由维护者决定；私有上传、转公开、历史改写和正式 Release 分别确认授权。
+
+## 文档与维护方式
+
+README 面向第一次进入项目的用户；详细内容按用户、开发者、贡献者和 AI Agent 的需要组织。参考项目的选择、Diátaxis 的应用、真实截图、自然写作、内部资料保留和渲染检查见 [文档工程指南](references/documentation-engineering.md)。
+
+普通任务在会话中简要交付。需要完整审查报告时，可以使用包含 12 节的模板；后续开发优先更新现有文档，避免持续添加阶段总结和验收记录。
+
+- [Skill 入口与任务路径](SKILL.md)
+- [详细审查清单](references/audit-checklist.md)
+- [完整审查报告模板](references/report-template.md)
+- [最终发布验收](references/release-gate.md)
+- [干净发布树与私有上传](references/private-staging.md)
+- [本仓库维护规则](AGENTS.md)
+
+## 开发与反馈
+
+Skill 指令本身不要求安装依赖；本地扫描需要 Python 3.11+ 和 Git，文档校验另需 PyYAML 6.0.3。使用环境中的 Python 运行：
 
 ```text
 python -m pip install PyYAML==6.0.3
 python scripts/validate_skill.py
+python -m unittest discover -s scripts -p "test_*.py"
 ```
 
-校验覆盖 YAML、许可证元数据、必要文件、相对文档链接与 12 节报告结构。GitHub Actions 在提交和 PR 中运行相同校验。已有 Skill Creator 的环境也可以使用其 `scripts/quick_validate.py`。
+GitHub Actions 运行相同的文档检查和脚本测试。检查范围包括元数据、必要文件、Markdown 链接与锚点、图片引用，以及扫描器的输出脱敏和历史覆盖行为；静态检查不代替对目标项目的真实审查。
 
-实际使用检查还应覆盖四模式的授权边界、正反向触发，以及当前文件清理和历史处理的区别；静态校验不能代替项目审查证据。
+通过 [Issues](https://github.com/Leestars21/open-source-readiness/issues) 反馈误触发、文档或证据缺口，也欢迎 PR。修改任务路径或边界时同步中英文 README，保持参考资料可发现，并附必要的验证证据。反馈只包含脱敏信息。
 
-## 贡献与反馈
-
-欢迎通过 [Issues](https://github.com/Leestars21/open-source-readiness/issues) 反馈触发错误、证据缺口或操作边界问题，也可以提交 PR。修改时保持四模式与授权边界清楚、参考文件可发现，并同步中英文用户说明；提交前运行上述校验。
-
-公开反馈只附脱敏信息，不上传真实凭据、私有源码、个人数据、完整数据库、论文附件或未经授权的材料。
+本 Skill 使用 [MIT 许可证](LICENSE)；该许可不替被审查的项目选择许可证。

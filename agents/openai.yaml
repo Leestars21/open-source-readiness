@@ -1,3 +1,3 @@
 interface:
   display_name: "Open Source Readiness"
-  short_description: "跨项目开源准备审查、整改规划与实施，以及公开版本发布前的最终验收"
+  short_description: "跨项目开源筹备、文档工程治理与发布验收，支持明确授权的私有仓库上传"
