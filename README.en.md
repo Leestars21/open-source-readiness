@@ -104,7 +104,7 @@ Keep original projects, histories and useful internal records outside distributi
 
 ## Explore the guidance
 
-The [documentation guide](references/documentation-engineering.md) covers the first screen and copy, evidence for different project types, asset privacy, GitHub-native formatting, and concrete desktop, narrow-screen, light/dark and bilingual review. Read relevant sections, preserve the project's identity, and validate representative pilots before broader use.
+The [documentation guide](references/documentation-engineering.md) covers the first screen and copy, evidence for different project types, asset privacy, [downloads and installation](references/documentation-engineering.md#下载与安装的决策路径), [badges and licensing](references/documentation-engineering.md#徽章与许可), GitHub-native formatting, and concrete desktop, narrow-screen, light/dark and bilingual review. Read relevant sections, preserve the project's identity, and validate representative pilots before broader use.
 
 | Document | When to read |
 | --- | --- |

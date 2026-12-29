@@ -101,7 +101,7 @@ open-source-readiness Skill 到我的用户级 Skill 目录。
 
 ## 深入了解
 
-[文档工程指南](references/documentation-engineering.md) 包含首屏与文案、不同项目的证明方式、素材隐私、GitHub 原生版式，以及桌面、窄屏、深浅主题和中英文的具体验收。按任务读取相关章节，保留项目特点，先用代表性试点验证再推广。
+[文档工程指南](references/documentation-engineering.md) 包含首屏与文案、不同项目的证明方式、素材隐私、[下载与安装](references/documentation-engineering.md#下载与安装的决策路径)、[徽章与许可](references/documentation-engineering.md#徽章与许可)、GitHub 原生版式，以及桌面、窄屏、深浅主题和中英文的具体验收。按任务读取相关章节，保留项目特点，先用代表性试点验证再推广。
 
 | 文档 | 何时阅读 |
 | --- | --- |

@@ -18,7 +18,7 @@ description: "审查和整理软件项目的开源条件，支持只读审查、
 - **整改计划**：要求先给方案、不修改时用 Mode B。
 - **明确要求整理或修复**：直接用 Mode C；范围充分时形成简短执行安排并继续，不强制另建计划文件或再次审批。
 - **完整开源筹备**：用 C 完成隐私、结构与文档整理，再用 D 验收。只有请求明确包含上传时，才进入 [私有上传流程](references/private-staging.md)。
-- **README 设计与文档工程专项**：使用 [文档工程指南](references/documentation-engineering.md)，按需读取首屏、项目类型展示、文案和视觉验收章节；仅处理文档、资源和必要维护配置，不自动扩展为全项目审查、业务修改、提交、推送或历史改写。
+- **README 设计与文档工程专项**：使用 [文档工程指南](references/documentation-engineering.md)，按需读取首屏、项目类型展示、文案和视觉验收章节，涉及软件分发或状态展示时核对 [下载与安装](references/documentation-engineering.md#下载与安装的决策路径) 和 [徽章与许可](references/documentation-engineering.md#徽章与许可)；仅处理文档、资源和必要维护配置，不自动扩展为全项目审查、业务修改、提交、推送或历史改写。
 - **指定版本最终验收**：使用 Mode D；验收结论与发布授权分开。
 
 | 模式 | 工作与交付 | 操作范围 | 按需读取 |
